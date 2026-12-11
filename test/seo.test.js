@@ -19,7 +19,10 @@ test('모든 공개 페이지가 검색엔진에 노출 가능하다', () => {
     assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `${f}: canonical 불일치`);
     assert.ok(!/noindex/i.test(html), `${f}: noindex`);
     assert.match(html, /<title>.+<\/title>/, `${f}: title 없음`);
-    assert.match(html, /<meta name="description" content=".+"/, `${f}: description 없음`);
+    // 네이버 사이트 간단 체크 기준: 설명 80자 이하
+    const desc = [...html.matchAll(/<meta (?:name="description"|property="og:description") content="([^"]*)"/g)];
+    assert.ok(desc.length > 0, `${f}: description 없음`);
+    for (const [, d] of desc) assert.ok(d.length <= 80, `${f}: description ${d.length}자`);
   }
 });
 
