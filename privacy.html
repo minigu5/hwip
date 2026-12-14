@@ -130,6 +130,8 @@
         <li><strong>저장:</strong> 테마(라이트/다크) 같은 화면 설정은 브라우저의 localStorage에만 저장됩니다.</li>
       </ul>
 
+      <p><strong>의견 보내기:</strong> 푸터의 "의견 보내기"로 보낸 내용(적은 글, 직접 적은 경우의 연락처, 보내기를 고른 경우의 입력 LaTeX·변환 결과, 보낸 페이지 주소)은 개발자에게 전달하기 위해 휩 서버를 거쳐 개발자의 메신저(Google Chat)로 전송됩니다. 이 기능을 쓰지 않으면 아무것도 전송되지 않습니다.</p>
+
       <h2>4. 변환 API</h2>
       <p><code>POST https://hwip.dshs.dev/api/convert</code> 는 받은 LaTeX 문자열을 변환해 결과만 돌려주며, 서비스 코드는 요청 내용을 저장하지 않습니다. 호스팅 플랫폼의 일반 서버 로그(IP 등)는 위 2-1과 같이 남을 수 있습니다.</p>
 
@@ -147,10 +149,11 @@
       <a href="about">소개</a>
       <a href="terms">이용약관</a>
       <a href="privacy">개인정보처리방침</a>
-      <a href="about#contact">문의</a>
+      <a href="about#contact" data-feedback>의견 보내기</a>
       <a href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>
       <span class="copy">© 2026 휩</span>
     </footer>
   </div>
+  <script defer src="public/feedback.js"></script>
 </body>
 </html>
