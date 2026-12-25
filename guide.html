@@ -24,9 +24,9 @@
   </script>
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="public/site.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script>
     /* Vercel 방문 통계: 미리 렌더링(prerender)된 페이지는 실제로 열렸을 때만 집계한다. */
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -47,6 +47,8 @@
       ] }, "eagerness": "moderate" }]
     }
   </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="public/site.js"></script>
 </head>
 <body>
@@ -77,95 +79,96 @@
     </header>
 
 
-    <main>
-        <section class="hero">
-          <h1>사용법</h1>
-          <p>무엇을 옮기려고 하세요?</p>
-        </section>
+    <main class="guide">
+      <section class="hero">
+        <h1>수식을 한글로 옮기는 방법</h1>
+      </section>
 
-        <nav class="paths" aria-label="기능 선택">
-        <a href="#text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H6l7 7-7 7h12"/></svg><strong>수식 하나</strong><span>LaTeX를 붙여넣어 한글 수식으로</span></a>
-        <a href="#hwpx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><strong>한글 파일 통째로</strong><span>HWP·HWPX 속 LaTeX를 한 번에</span></a>
-        <a href="#markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><strong>AI 답변 전체</strong><span>복사한 답변을 한글 문서로</span></a>
-        </nav>
+      <section class="feat" id="text">
+        <div class="feat-text">
+          <h2>붙여넣으면 바뀝니다</h2>
+          <p>AI 답변의 <strong>복사 버튼</strong>으로 수식을 복사해 <a href="./">변환기</a>에 붙여넣으세요. 결과는 자동으로 복사됩니다.</p>
+          <p>AI가 LaTeX로 답하지 않으면 이렇게 부탁하세요.</p>
+          <p class="ask"><span id="promptLatex">답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘. 복사 가능하도록 latex 코드 블록을 사용해 줘.</span></p>
+          <button class="btn small" type="button" data-copy-target="#promptLatex">문장 복사</button>
+        </div>
+        <div class="feat-show">
+          <div class="slip"><code>\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</code></div>
+          <div class="slip on"><code>{`-` b plusminus <b>sqrt</b> {b ^{2} `-` 4 a c}} <b>over</b> {2 a}</code></div>
+          <div class="show-math" data-latex="\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></div>
+        </div>
+      </section>
 
-        <section class="panel" id="text">
-          <h2>수식 변환</h2>
-          <div class="demo">
-            <figure><figcaption>AI가 쓴 LaTeX</figcaption><code>x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}</code></figure>
-            <span aria-hidden="true">→</span>
-            <figure><figcaption>한글 수식</figcaption><code>x `=` {`-` b plusminus sqrt {b ^{2} `-` 4 a c}} over {2 a}</code></figure>
+      <section class="feat" id="paste-hwp">
+        <div class="feat-text">
+          <h2>한글 수식 편집기에 넣기</h2>
+          <p>한글에서 수식 편집기를 열고, 아래쪽 입력 칸에 붙여넣은 뒤 <strong>넣기</strong>를 누르세요.</p>
+          <p>메뉴에서는 입력, 개체, 수식 순서로 들어갑니다.</p>
+        </div>
+        <div class="feat-show keys">
+          <div><span class="combo"><kbd>Ctrl</kbd><kbd>N</kbd><i>누른 뒤</i><kbd>M</kbd></span><span>수식 편집기 열기</span></div>
+          <div><span class="combo"><kbd>Ctrl</kbd><kbd>V</kbd></span><span>붙여넣기</span></div>
+        </div>
+      </section>
+
+      <section class="feat" id="ocr">
+        <div class="feat-text">
+          <h2>캡처한 수식도 됩니다</h2>
+          <p>책이나 PDF의 수식을 캡처해 변환기에 붙여넣으세요. 수식 하나만 잘라 넣을수록 정확합니다.</p>
+          <p>처음 한 번은 인식 모델을 내려받느라 조금 걸립니다.</p>
+        </div>
+        <div class="feat-show">
+          <div class="crop"><div data-latex="\int_0^1 x^2 \, dx = \frac{1}{3}"></div></div>
+          <div class="slip on"><code><b>int</b> _{0} ^{1} x ^{2} ` d x `=` {1} <b>over</b> {3}</code></div>
+        </div>
+      </section>
+
+      <section class="feat" id="markdown">
+        <div class="feat-text">
+          <h2>AI 답변을 통째로 한글 문서로</h2>
+          <p>답변 전체를 복사해 <strong>문서 변환</strong> 탭에 붙여넣으면 제목, 표, 수식이 살아 있는 HWPX 파일로 받을 수 있습니다.</p>
+          <p id="hwpx">이미 쓴 HWP, HWPX 파일을 올리면 문서 속 LaTeX만 수식으로 바꿔 줍니다. HWP 파일은 인터넷 연결이 필요합니다.</p>
+        </div>
+        <div class="feat-show">
+          <div class="paper">
+            <strong>진자의 주기 측정</strong>
+            <p>실의 길이가 L일 때 주기는 다음과 같다.</p>
+            <div data-latex="T = 2\pi \sqrt{\frac{L}{g}}"></div>
+            <table><tr><th>길이</th><th>주기</th></tr><tr><td>0.5 m</td><td>1.42 s</td></tr><tr><td>1.0 m</td><td>2.01 s</td></tr></table>
           </div>
-          <ol class="steps">
-            <li>AI 답변 아래의 <strong>복사 버튼</strong>으로 수식을 복사합니다.</li>
-            <li><a href="./">변환기</a>에 붙여넣으면 바로 바뀌고, 결과가 자동으로 복사됩니다.</li>
-            <li>한글의 <strong>수식 편집기</strong>에 붙여넣습니다.</li>
-          </ol>
-          <p>화면의 수식을 마우스로 긁어 복사하면 첨자가 사라집니다. 복사 버튼이 없다면 AI에게 이렇게 부탁하세요.</p>
-          <pre class="code" id="promptLatex">답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘. 복사 가능하도록 latex 코드 블록을 사용해 줘.</pre>
-          <p><button class="btn small" type="button" data-copy-target="#promptLatex">문장 복사</button></p>
-        </section>
+        </div>
+      </section>
 
-        <section class="panel" id="paste-hwp">
-          <h2>한글에 붙여넣기</h2>
-          <div class="hwpwin" aria-label="한글 수식 편집기 예시">
-            <div class="bar">수식 편집기<b>넣기</b></div>
-            <div class="view" data-latex="x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}"></div>
-            <code>x `=` {`-` b plusminus sqrt {b ^{2} `-` 4 a c}} over {2 a}</code>
+      <section class="feat" id="extension">
+        <div class="feat-text">
+          <h2>AI 사이트에서 바로 복사</h2>
+          <p><a href="https://chromewebstore.google.com/detail/%ED%9C%A9-latex-%E2%86%92-%ED%95%9C%EA%B8%80hwp-%EC%88%98%EC%8B%9D-%EB%B3%B5%EC%82%AC/meahkfhlalnljlgllhmhmfdhpkknfncg" target="_blank" rel="noopener">크롬 확장</a>을 설치하고 수식에 마우스를 올리면 복사 버튼이 나옵니다. 긴 답변은 아래의 <strong>hwpx파일로</strong> 버튼으로 바로 저장하세요.</p>
+          <p>버튼이 안 보이는 사이트에서는 확장 아이콘을 눌러 켜면 됩니다.</p>
+        </div>
+        <div class="feat-show">
+          <div class="chat">
+            <p>두 물체 사이의 인력은 거리의 제곱에 반비례합니다.</p>
+            <div class="hover"><div data-latex="F = G\frac{m_1 m_2}{r^2}"></div><span class="hover-btn" aria-hidden="true">HWP 복사</span></div>
           </div>
-          <ol class="steps">
-            <li>한글에서 <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>M</kbd>을 눌러 수식 편집기를 엽니다.</li>
-            <li>아래쪽 입력 칸에 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣고 <strong>넣기</strong>를 누릅니다.</li>
-          </ol>
-          <p>메뉴에서는 입력 → 개체 → 수식에 있습니다.</p>
-        </section>
+        </div>
+      </section>
 
-        <section class="panel" id="ocr">
-          <h2>이미지에서 인식</h2>
-          <p>수식을 캡처해 변환기 입력창에 붙여넣으세요. 이미지 파일을 끌어다 놓아도 됩니다.</p>
-          <p>수식 하나만 잘라 넣을수록 정확합니다. 처음 한 번은 인식 모델을 내려받느라 조금 걸립니다.</p>
-        </section>
+      <section class="win" id="windows-companion">
+        <h2>Windows에서는 수식 편집기도 필요 없습니다</h2>
+        <p>보조 프로그램을 설치하고 확장 설정에서 <strong>Windows 수식 개체 변환</strong>을 켜면, 복사한 수식을 한글 본문에 바로 붙여넣을 수 있습니다.</p>
+        <p>설치할 때 “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보</strong>, <strong>실행</strong>을 차례로 누르세요. 아직 코드 서명이 없어서 나오는 창입니다.</p>
+        <a class="btn" href="https://github.com/minigu5/hwip-extension/releases/latest/download/HwipCompanion.exe" rel="noopener">보조 프로그램 받기</a>
+      </section>
 
-        <section class="panel" id="hwpx">
-          <h2>한글 문서 변환</h2>
-          <p><strong>문서 변환</strong> 탭에 HWP나 HWPX 파일을 올리면, 문서 속 LaTeX가 수식으로 바뀐 HWPX 파일을 받을 수 있습니다.</p>
-          <p>HWP 파일을 바꿀 때는 인터넷 연결이 필요합니다.</p>
-        </section>
-
-        <section class="panel" id="markdown">
-          <h2>AI 답변을 한글 문서로</h2>
-          <ol class="steps">
-            <li>AI 답변 전체를 복사 버튼으로 복사합니다.</li>
-            <li><strong>문서 변환</strong> 탭에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>를 누릅니다. <code>.md</code> 파일을 올려도 됩니다.</li>
-            <li>글꼴과 크기를 고르고 내려받습니다.</li>
-          </ol>
-          <p>제목, 목록, 표, 코드, 수식이 한글 서식으로 들어갑니다.</p>
-        </section>
-
-        <section class="panel" id="extension">
-          <h2>크롬 확장</h2>
-          <p><a href="https://chromewebstore.google.com/detail/%ED%9C%A9-latex-%E2%86%92-%ED%95%9C%EA%B8%80hwp-%EC%88%98%EC%8B%9D-%EB%B3%B5%EC%82%AC/meahkfhlalnljlgllhmhmfdhpkknfncg" target="_blank" rel="noopener">크롬 확장</a>을 설치하면 AI 사이트에서 바로 변환할 수 있습니다.</p>
-          <ul>
-            <li>수식에 마우스를 올리면 <strong>HWP 복사</strong> 버튼이 나옵니다.</li>
-            <li>긴 답변 아래의 <strong>hwpx파일로</strong> 버튼을 누르면 문서로 내려받습니다.</li>
-          </ul>
-          <p>버튼이 안 보이는 사이트에서는 확장 아이콘을 눌러 <strong>이 페이지에서 켜기</strong>를 누르세요.</p>
-
-          <h3 id="windows-companion">Windows에서 수식 편집기 없이 붙여넣기</h3>
-          <ol class="steps">
-            <li><a href="https://github.com/minigu5/hwip-extension/releases/latest/download/HwipCompanion.exe" rel="noopener">보조 프로그램</a>을 내려받아 설치합니다. “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요. 아직 코드 서명이 없어서 나오는 창입니다.</li>
-            <li>확장 설정에서 <strong>Windows 수식 개체 변환</strong>을 켭니다.</li>
-            <li>AI 답변에서 복사한 뒤 한글 본문에 <kbd>Ctrl</kbd>+<kbd>V</kbd>를 누릅니다.</li>
-          </ol>
-        </section>
-
-        <section class="panel faq" id="faq">
-          <h2>자주 묻는 질문</h2>
-          <details><summary>무료인가요?</summary><p>네. 회원가입도 없습니다.</p></details>
-          <details><summary>넣은 내용이 서버에 저장되나요?</summary><p>아니요. 웹에서는 모두 내 브라우저 안에서 처리합니다. 크롬 확장은 수식을 변환 서버로 보내지만 저장하지 않습니다. 자세한 내용은 <a href="privacy">개인정보처리방침</a>에 있습니다.</p></details>
-          <details><summary>결과가 이상해요.</summary><p>결과 아래의 <strong>변환이 이상해요</strong>를 눌러 알려 주세요.</p></details>
-          <details><summary>API도 있나요?</summary><p><code>POST https://hwip.dshs.dev/api/convert</code>에 <code>{"latex": "…"}</code>를 보내면 됩니다.</p></details>
-        </section>
+      <section class="faq" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq-grid">
+          <div><h3>무료인가요?</h3><p>네. 회원가입도 없습니다.</p></div>
+          <div><h3>결과가 이상해요.</h3><p>결과 아래의 <strong>변환이 이상해요</strong>를 눌러 알려 주세요.</p></div>
+          <div><h3>넣은 내용이 서버에 저장되나요?</h3><p>아니요. 웹에서는 내 브라우저 안에서 처리합니다. 크롬 확장은 수식을 변환 서버로 보내지만 저장하지 않습니다. <a href="privacy">개인정보처리방침</a></p></div>
+          <div><h3>API도 있나요?</h3><p><code>POST /api/convert</code>에 <code>{"latex": "…"}</code>를 보내면 됩니다.</p></div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

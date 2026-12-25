@@ -279,35 +279,49 @@ td code { white-space: nowrap; }
 .hero:not(.log-head) { text-align: center; }
 .hero:not(.log-head) p { margin: 0 auto; }
 
-/* ── 사용법: 한 단 가운데 배치 ── */
-.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 32px; }
-.paths a { display: flex; flex-direction: column; gap: 4px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); color: var(--ink); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.paths a:hover { border-color: var(--blue); transform: translateY(-2px); }
-.paths svg { width: 40px; height: 40px; padding: 9px; margin-bottom: 10px; border-radius: 12px; background: var(--accent-tint); color: var(--accent); }
-.paths strong { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; }
-.paths span { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-/* 변환 전 → 후 */
-.demo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 10px; margin: 0 0 20px; }
-.demo figure { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
-.demo figure:last-child { border-color: transparent; background: var(--accent-tint); }
-.demo figcaption { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-.demo code { background: none; padding: 0; font-size: 14px; overflow-wrap: anywhere; }
-.demo > span { align-self: center; color: var(--blue); font-size: 20px; font-weight: 800; }
-/* 한글 수식 편집기 모양 */
-.hwpwin { margin: 0 0 20px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--sheet); }
-.hwpwin .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--out-bg); font-size: 13px; font-weight: 700; }
-.hwpwin .bar b { padding: 2px 14px; border-radius: 6px; background: var(--btn); color: #fff; font-size: 12.5px; }
-.hwpwin .view { padding: 18px; text-align: center; font-size: 19px; overflow-x: auto; overflow-y: hidden; }
-.hwpwin code { display: block; padding: 12px 14px; border-radius: 0; border-top: 1px dashed var(--line-strong); background: none; font-size: 13.5px; }
-/* 자주 묻는 질문: 눌러서 펼치기 */
-.faq details { border-top: 1px solid var(--line); }
-.faq details:first-of-type { border-top: 0; }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--blue); font-size: 20px; line-height: 1; }
-.faq details[open] summary::after { content: "−"; }
-@media (max-width: 640px) {
-  .paths { grid-template-columns: 1fr; }
-  .demo { grid-template-columns: 1fr; }
-  .demo > span { justify-self: center; transform: rotate(90deg); }
+/* ── 사용법: 왼쪽에 할 일, 오른쪽에 실제 모습 ── */
+.guide .hero { padding: 56px 0 64px; text-align: center; }
+.guide .hero h1 { margin: 0; font-size: 40px; }
+.guide h2 { margin: 0 0 14px; font-size: 25px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; }
+.guide p { margin: 0 0 12px; font-size: 16px; }
+.feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-bottom: 96px; }
+.feat-text .ask { margin: 0 0 12px; padding-left: 14px; border-left: 3px solid var(--line-strong); font-size: 15px; color: var(--ink-2); }
+.feat-show { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 300px; padding: 32px; border-radius: 24px; background: var(--accent-tint); }
+.feat-show .katex-display { margin: 0; }
+.slip { padding: 14px 18px; border-radius: 12px; background: var(--sheet); color: var(--ink-2); }
+.slip code { padding: 0; background: none; color: inherit; font-size: 13.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.slip.on { color: var(--ink); }
+.slip b { color: var(--accent); font-weight: 600; }
+.show-math { padding-top: 16px; font-size: 21px; }
+.keys { gap: 28px; }
+.keys > div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.combo { display: flex; align-items: center; gap: 8px; }
+.combo i { font-style: normal; font-size: 13px; }
+.keys kbd { min-width: 48px; padding: 8px 14px; border-radius: 10px; border-bottom-width: 3px; font-size: 17px; text-align: center; color: var(--ink); }
+/* 화면 캡처할 때 나오는 선택 영역 모양 */
+.crop { padding: 28px 16px; border: 2px dashed var(--blue); background: #fff; color: #111; font-size: 20px; }
+.paper { width: 78%; margin: 0 auto -32px; padding: 28px 28px 24px; background: #fff; color: #111; font-family: "함초롬바탕", "Hancom Batang", "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", Batang, serif; box-shadow: 0 2px 12px rgba(15, 27, 61, 0.12); }
+.paper strong { display: block; margin-bottom: 10px; font-size: 17px; text-align: center; }
+.paper p { margin: 0 0 10px; font-size: 13px; }
+.paper table { margin-top: 14px; font-size: 12px; }
+.paper th, .paper td { padding: 3px 8px; border: 1px solid #777; color: #111; font-size: 12px; font-weight: 400; text-align: center; }
+.chat { padding: 24px; border-radius: 16px; background: var(--sheet); }
+.chat p { font-size: 15px; }
+.hover { position: relative; width: fit-content; margin: 8px auto 20px; padding: 8px 20px; font-size: 20px; }
+.hover-btn { position: absolute; right: -44px; bottom: -14px; padding: 3px 10px; border-radius: 7px; background: #2150d8; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.win { max-width: 620px; margin: 0 auto 96px; text-align: center; }
+.win .btn { margin-top: 12px; }
+.faq h2 { text-align: center; margin-bottom: 32px; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; margin-bottom: 72px; }
+.faq h3 { margin: 0 0 6px; font-size: 17px; }
+.faq p { margin: 0; color: var(--ink-2); }
+.guide section[id], .guide p[id] { scroll-margin-top: 92px; }
+@media (max-width: 720px) {
+  .guide .hero { padding: 32px 0 40px; }
+  .guide .hero h1 { font-size: 28px; }
+  .guide h2 { font-size: 22px; }
+  .feat { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 72px; }
+  .feat-show { min-height: 0; padding: 24px; border-radius: 20px; }
+  .paper { width: 90%; margin-bottom: -24px; }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
