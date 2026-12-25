@@ -309,8 +309,9 @@ td code { white-space: nowrap; }
 .chat p { font-size: 15px; }
 .hover { position: relative; width: fit-content; margin: 8px auto 20px; padding: 8px 20px; font-size: 20px; }
 .hover-btn { position: absolute; right: -44px; bottom: -14px; padding: 3px 10px; border-radius: 7px; background: #2150d8; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.win { max-width: 620px; margin: 0 auto 96px; text-align: center; }
-.win .btn { margin-top: 12px; }
+.doc-btn { display: block; width: fit-content; margin: 16px 0 0 auto; padding: 5px 12px; border-radius: 7px; background: #2150d8; color: #fff; font-size: 12px; font-weight: 600; }
+.feat-text .btn { margin-top: 4px; }
+.guide .aside { margin: 16px 0 0; font-size: 14px; color: var(--ink-2); }
 .faq h2 { text-align: center; margin-bottom: 32px; }
 .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; margin-bottom: 72px; }
 .faq h3 { margin: 0 0 6px; font-size: 17px; }

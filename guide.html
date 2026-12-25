@@ -84,18 +84,21 @@
         <h1>수식을 한글로 옮기는 방법</h1>
       </section>
 
-      <section class="feat" id="text">
+      <section class="feat" id="extension">
         <div class="feat-text">
-          <h2>붙여넣으면 바뀝니다</h2>
-          <p>AI 답변의 <strong>복사 버튼</strong>으로 수식을 복사해 <a href="./">변환기</a>에 붙여넣으세요. 결과는 자동으로 복사됩니다.</p>
-          <p>AI가 LaTeX로 답하지 않으면 이렇게 부탁하세요.</p>
-          <p class="ask"><span id="promptLatex">답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘. 복사 가능하도록 latex 코드 블록을 사용해 줘.</span></p>
-          <button class="btn small" type="button" data-copy-target="#promptLatex">문장 복사</button>
+          <h2>크롬 확장으로 바로 복사하기</h2>
+          <p>가장 쉬운 방법입니다. ChatGPT, Claude, Gemini 같은 AI 사이트에서 수식에 마우스를 올리고 <strong>HWP 복사</strong>를 누르세요.</p>
+          <p>긴 답변은 아래의 <strong>hwpx파일로</strong> 버튼을 누르면 한글 문서로 저장됩니다.</p>
+          <a class="btn" href="https://chromewebstore.google.com/detail/%ED%9C%A9-latex-%E2%86%92-%ED%95%9C%EA%B8%80hwp-%EC%88%98%EC%8B%9D-%EB%B3%B5%EC%82%AC/meahkfhlalnljlgllhmhmfdhpkknfncg" target="_blank" rel="noopener">크롬 확장 설치</a>
+          <p class="aside">버튼이 안 보이는 사이트에서는 확장 아이콘을 눌러 켜세요.</p>
         </div>
         <div class="feat-show">
-          <div class="slip"><code>\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</code></div>
-          <div class="slip on"><code>{`-` b plusminus <b>sqrt</b> {b ^{2} `-` 4 a c}} <b>over</b> {2 a}</code></div>
-          <div class="show-math" data-latex="\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></div>
+          <div class="chat">
+            <p>두 물체 사이의 인력은 거리의 제곱에 반비례합니다.</p>
+            <div class="hover"><div data-latex="F = G\frac{m_1 m_2}{r^2}"></div><span class="hover-btn" aria-hidden="true">HWP 복사</span></div>
+            <p>따라서 거리가 두 배가 되면 인력은 4분의 1이 됩니다.</p>
+            <span class="doc-btn" aria-hidden="true">hwpx파일로</span>
+          </div>
         </div>
       </section>
 
@@ -108,6 +111,21 @@
         <div class="feat-show keys">
           <div><span class="combo"><kbd>Ctrl</kbd><kbd>N</kbd><i>누른 뒤</i><kbd>M</kbd></span><span>수식 편집기 열기</span></div>
           <div><span class="combo"><kbd>Ctrl</kbd><kbd>V</kbd></span><span>붙여넣기</span></div>
+        </div>
+      </section>
+
+      <section class="feat" id="text">
+        <div class="feat-text">
+          <h2>확장 없이 변환하기</h2>
+          <p>AI 답변의 <strong>복사 버튼</strong>으로 수식을 복사해 <a href="./">변환기</a>에 붙여넣으세요. 결과는 자동으로 복사됩니다.</p>
+          <p>AI가 LaTeX로 답하지 않으면 이렇게 부탁하세요.</p>
+          <p class="ask"><span id="promptLatex">답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘. 복사 가능하도록 latex 코드 블록을 사용해 줘.</span></p>
+          <button class="btn small" type="button" data-copy-target="#promptLatex">문장 복사</button>
+        </div>
+        <div class="feat-show">
+          <div class="slip"><code>\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</code></div>
+          <div class="slip on"><code>{`-` b plusminus <b>sqrt</b> {b ^{2} `-` 4 a c}} <b>over</b> {2 a}</code></div>
+          <div class="show-math" data-latex="\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></div>
         </div>
       </section>
 
@@ -139,27 +157,6 @@
         </div>
       </section>
 
-      <section class="feat" id="extension">
-        <div class="feat-text">
-          <h2>AI 사이트에서 바로 복사</h2>
-          <p><a href="https://chromewebstore.google.com/detail/%ED%9C%A9-latex-%E2%86%92-%ED%95%9C%EA%B8%80hwp-%EC%88%98%EC%8B%9D-%EB%B3%B5%EC%82%AC/meahkfhlalnljlgllhmhmfdhpkknfncg" target="_blank" rel="noopener">크롬 확장</a>을 설치하고 수식에 마우스를 올리면 복사 버튼이 나옵니다. 긴 답변은 아래의 <strong>hwpx파일로</strong> 버튼으로 바로 저장하세요.</p>
-          <p>버튼이 안 보이는 사이트에서는 확장 아이콘을 눌러 켜면 됩니다.</p>
-        </div>
-        <div class="feat-show">
-          <div class="chat">
-            <p>두 물체 사이의 인력은 거리의 제곱에 반비례합니다.</p>
-            <div class="hover"><div data-latex="F = G\frac{m_1 m_2}{r^2}"></div><span class="hover-btn" aria-hidden="true">HWP 복사</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="win" id="windows-companion">
-        <h2>Windows에서는 수식 편집기도 필요 없습니다</h2>
-        <p>보조 프로그램을 설치하고 확장 설정에서 <strong>Windows 수식 개체 변환</strong>을 켜면, 복사한 수식을 한글 본문에 바로 붙여넣을 수 있습니다.</p>
-        <p>설치할 때 “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보</strong>, <strong>실행</strong>을 차례로 누르세요. 아직 코드 서명이 없어서 나오는 창입니다.</p>
-        <a class="btn" href="https://github.com/minigu5/hwip-extension/releases/latest/download/HwipCompanion.exe" rel="noopener">보조 프로그램 받기</a>
-      </section>
-
       <section class="faq" id="faq">
         <h2>자주 묻는 질문</h2>
         <div class="faq-grid">
@@ -167,6 +164,7 @@
           <div><h3>결과가 이상해요.</h3><p>결과 아래의 <strong>변환이 이상해요</strong>를 눌러 알려 주세요.</p></div>
           <div><h3>넣은 내용이 서버에 저장되나요?</h3><p>아니요. 웹에서는 내 브라우저 안에서 처리합니다. 크롬 확장은 수식을 변환 서버로 보내지만 저장하지 않습니다. <a href="privacy">개인정보처리방침</a></p></div>
           <div><h3>API도 있나요?</h3><p><code>POST /api/convert</code>에 <code>{"latex": "…"}</code>를 보내면 됩니다.</p></div>
+          <div id="windows-companion"><h3>수식 편집기 없이 붙여넣을 수 있나요?</h3><p>Windows용 보조 프로그램을 시험하고 있습니다. <a href="https://github.com/minigu5/hwip-extension/tree/main/companion/windows#readme" target="_blank" rel="noopener">GitHub에서 보기</a></p></div>
         </div>
       </section>
     </main>
