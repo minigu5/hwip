@@ -56,7 +56,7 @@ a { color: var(--accent); }
 /* ── 헤더 ── */
 .site-header {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; padding: 20px 0;
+  gap: 12px; padding: 14px 0;
   /* 본문이 넓은 페이지에서도 헤더 폭은 모든 페이지와 같게 */
   max-width: 832px; margin: 0 auto;
   position: sticky; top: 0; z-index: 50;
@@ -74,17 +74,12 @@ a { color: var(--accent); }
 }
 .site-header.is-stuck::after { opacity: 1; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
-.brand img { display: block; width: 36px; height: 36px; }
-.brand-name { font-size: 20px; font-weight: 800; color: var(--blue); }
-.brand-sub { font-size: 14px; font-weight: 500; color: var(--ink-2); }
-.site-nav { display: flex; gap: 2px; margin-right: auto; margin-left: 8px; }
-.site-nav a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px;
-  border-radius: 8px; color: var(--ink-2); font-size: 15px; font-weight: 600;
-  text-decoration: none; white-space: nowrap; transition: background 0.15s, color 0.15s;
-}
-.site-nav a:hover { background: var(--accent-tint); color: var(--accent); }
-.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.brand img { display: block; width: 32px; height: 32px; }
+.brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.site-nav { display: flex; gap: 2px; margin-right: auto; margin-left: 20px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 99px; color: var(--ink-2); font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.site-nav a:hover { color: var(--ink); background: var(--accent-tint); }
+.site-nav a[aria-current="page"] { background: var(--ink); color: var(--ground); font-weight: 700; }
 .header-actions { display: flex; align-items: center; gap: 4px; flex: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -98,23 +93,20 @@ a { color: var(--accent); }
 .btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
 .ext-btn {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 36px; padding: 0 12px; margin-left: 4px;
-  border-radius: 8px; background: var(--accent-tint); color: var(--accent);
+  min-height: 36px; padding: 0 14px; margin-left: 6px;
+  border-radius: 99px; background: var(--btn); color: #fff;
   font-size: 14px; font-weight: 700; text-decoration: none; transition: background 0.15s;
 }
-.ext-btn:hover { background: var(--line); }
-.theme-toggle { width: 40px; justify-content: center; padding: 0; }
+.ext-btn:hover { background: var(--btn-hover); color: #fff; }
+.header-actions .theme-toggle, .header-actions .icon-btn { width: 36px; justify-content: center; padding: 0; border-radius: 99px; }
 .theme-toggle .ico-sun { display: none; }
 [data-theme="dark"] .theme-toggle .ico-sun { display: block; }
 [data-theme="dark"] .theme-toggle .ico-moon { display: none; }
-/* 좁은 화면에선 메뉴를 둘째 줄로 내리고 넘치면 가로 스크롤 */
-@media (max-width: 900px) {
-  .site-header { flex-wrap: wrap; row-gap: 4px; }
-  .site-nav { order: 3; width: 100%; margin: 0 -10px; overflow-x: auto; scrollbar-width: none; }
-  .site-nav::-webkit-scrollbar { display: none; }
+@media (max-width: 720px) {
+  .site-header { flex-wrap: wrap; row-gap: 8px; }
+  .site-nav { order: 3; width: 100%; margin: 0; }
+  .header-actions .hide-sm { display: none; }
 }
-@media (max-width: 640px) { .header-actions .hide-sm { display: none; } }
-@media (max-width: 480px) { .brand-sub { display: none; } }
 
 /* ── 본문 ── */
 .hero { padding: 28px 0 24px; }
@@ -132,7 +124,7 @@ a { color: var(--accent); }
 .panel h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; letter-spacing: -0.015em; }
 /* 목차 이동 시 고정 헤더에 제목이 가리지 않게 */
 section[id] { scroll-margin-top: 92px; }
-@media (max-width: 900px) { section[id] { scroll-margin-top: 124px; } }
+@media (max-width: 720px) { section[id] { scroll-margin-top: 124px; } }
 .panel h3 { margin: 26px 0 8px; font-size: 17px; font-weight: 700; }
 .panel p, .panel li { font-size: 15.5px; }
 .panel p { margin: 0 0 12px; }

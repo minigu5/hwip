@@ -58,13 +58,14 @@
     return '입력:\n' + inp.slice(0, 1400) + (out ? '\n\n결과:\n' + out.slice(0, 1400) : '');
   }
 
-  function open() {
+  function open(preset) {
     if (!overlay) build();
     var form = overlay.querySelector('form');
     var msg = form.querySelector('.fb-msg');
     msg.textContent = ''; msg.className = 'fb-msg';
     form.querySelector('.fb-send').disabled = false;
     form.querySelector('#fbCtxRow').hidden = !context();
+    if (preset && !form.message.value) form.message.value = preset;
     overlay.classList.add('show');
     setTimeout(function () { form.message.focus(); }, 50);
   }
@@ -102,6 +103,6 @@
     var t = e.target.closest && e.target.closest('[data-feedback]');
     if (!t) return;
     e.preventDefault();
-    open();
+    open(t.getAttribute('data-feedback') === 'convert' ? '변환 결과가 이상합니다.' : '');
   });
 })();

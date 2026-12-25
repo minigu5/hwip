@@ -279,3 +279,74 @@ test('aligned 안의 세로줄(절댓값·RIGHT|)은 보존, 행렬 안은 제�
     'eqalign{ | x | ^{2} & `=` LEFT. f RIGHT | _{0} }');
   assert.ok(!/\|/.test(convert('\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}')));
 });
+
+// ── 2026-12 엔진 점검에서 찾은 경계 사례 ─────────────────────────
+const cases = (title, list) => test(title, () => {
+  for (const [input, expected] of list) assert.strictEqual(convert(input), expected, input);
+});
+
+cases('이스케이프 글자는 보이는 글자로 (\\{ 가 묶음 괄호가 되면 사라진다)', [
+  ['\\{1, 2\\}', 'lbrace 1 , 2 rbrace'],
+  ['$\\$100$', '"$" 100'],
+  ['\\#A \\& B \\_', '"#" A "&" B "_"'],
+  ['\\|x\\|', 'VERT x VERT'],
+  ['\\text{a\\_b \\$5}', '"a_b $5"'],
+]);
+
+cases('바닥·천장·꺾쇠 괄호', [
+  ['\\left\\lfloor x \\right\\rfloor', 'LEFT LFLOOR x RIGHT RFLOOR'],
+  ['\\lceil y \\rceil', 'LCEIL y RCEIL'],
+  ['\\langle u \\rangle', '< u >'],
+]);
+
+cases('Bmatrix·Vmatrix 는 바깥 괄호를 유지', [
+  ['\\begin{Bmatrix} a \\end{Bmatrix}', 'LEFT{ matrix{ a } RIGHT}'],
+  ['\\begin{Vmatrix} a \\end{Vmatrix}', 'LEFT VERT matrix{ a } RIGHT VERT'],
+  ['\\begin{dcases} a \\\\ b \\end{dcases}', 'cases{ a # b }'],
+  ['\\begin{pmatrix*} a \\end{pmatrix*}', 'pmatrix{ a }'],
+  ['\\begin{alignedat}{2} x &= 1 \\end{alignedat}', 'eqalign{ x & `=` 1 }'],
+]);
+
+cases('한글에 없는 배치·간격 명령은 글자로 새지 않는다', [
+  ['\\sum\\limits_{i} a', 'sum _{i} a'],
+  ['E \\label{eq:1} \\nonumber', 'E'],
+  ['a \\hspace{1em} \\phantom{x} b \\> c', 'a ~ b ~ c'],
+  ['\\color{red}{x} \\textcolor{blue}{y} \\mathop{z} \\bm{w}', '{x} y z bold w'],
+  ['x \\equiv 1 \\pmod{p}', 'x equiv 1 ~ (mod ~ p)'],
+  ['a \\bmod b', 'a mod b'],
+]);
+
+cases('빠져 있던 기호', [
+  ['a \\leqslant b \\geqslant c', 'a leq b geq c'],
+  ['A \\setminus B', 'A ∖ B'],
+  ['\\nexists x \\lesssim \\triangleq', '∄ x ≲ ≜'],
+  ['\\bigoplus_i \\bigwedge', 'BIGOPLUS _{i} BIGWEDGE'],
+  ['a \\not= b \\not\\in A', 'a neq b notin A'],
+]);
+
+cases('\\sup·\\inf 는 SUP(위첨자)·inf(무한대) 키워드와 겹치지 않게', [
+  ['\\sup_x f', '{rm "sup"} _{x} f'],
+  ['\\inf_x f', '{rm "inf"} _{x} f'],
+  ['\\argmax_\\theta', '{rm "argmax"} _{theta}'],
+]);
+
+cases('underset·overset', [
+  ['\\underset{x}{\\arg\\max}', 'arg max _{x}'],
+  ['\\underset{x}{\\sup}', '{rm "sup"} _{x}'],
+  ['\\overset{?}{=}', 'REL = {?} {}'],
+]);
+
+test('구분자 없는 LaTeX: 수식뿐이면 글 섞임이 아니다', () => {
+  const { hasMixedProse } = require('../src/converter.js');
+  [String.raw`x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}`,
+   String.raw`\nabla \cdot \mathbf{u} = 0`,
+   String.raw`속력 = \frac{거리}{시간}`,
+   String.raw`전체 넓이 = \pi r^2`,
+   String.raw`\begin{pmatrix} a & b \\ c & d \end{pmatrix}`,
+   String.raw`P(\text{the first one is red}) = \frac{1}{2}`,
+  ].forEach((v) => assert.equal(hasMixedProse(v), false, v));
+  [String.raw`따라서 \frac{a}{b} 이다`,
+   String.raw`여기서 속도는 \frac{dx}{dt} 로 정의된다`,
+   String.raw`The solution is \frac{1}{2} for all cases`,
+  ].forEach((v) => assert.equal(hasMixedProse(v), true, v));
+});

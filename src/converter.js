@@ -77,8 +77,23 @@
     // 논리 함의 (amsmath) — \Rightarrow 등과 같은 화살표
     implies: 'RARROW', impliedby: 'LARROW', iff: 'LRARROW',
     // 증명 종료 기호·정의 등호 — 한글 수식 명세에 키워드가 없어 유니코드 글자 그대로 쓴다
-    blacksquare: '■', square: '□', Box: '□', qed: '■', coloneqq: ':='
+    blacksquare: '■', square: '□', Box: '□', qed: '■', coloneqq: ':=',
+    // 괄호류 단독 사용 (\left·\right 뒤는 readDelim 이 처리)
+    lfloor: 'LFLOOR', rfloor: 'RFLOOR', lceil: 'LCEIL', rceil: 'RCEIL',
+    langle: '<', rangle: '>', lbrace: 'lbrace', rbrace: 'rbrace', lbrack: '[', rbrack: ']',
+    bigoplus: 'BIGOPLUS', bigotimes: 'BIGOTIMES', bigvee: 'BIGVEE', bigwedge: 'BIGWEDGE',
+    biguplus: 'BIGUPLUS', bigsqcup: 'BIGSQCUP', idotsint: 'int cdots int',
+    leqslant: 'leq', geqslant: 'geq', longmapsto: 'mapsto', bmod: 'mod',
+    // 한글 수식에 키워드가 없는 기호 — 유니코드 글자 그대로
+    lesssim: '≲', gtrsim: '≳', triangleq: '≜', nexists: '∄', complement: '∁',
+    setminus: '∖', smallsetminus: '∖', backslash: '∖', nmid: '∤', parallel: '∥', nparallel: '∦',
+    ncong: '≇', nleq: '≰', ngeq: '≱', twoheadrightarrow: '↠', leadsto: '⇝', rightharpoonup: '⇀',
+    // `sup` 은 위첨자(SUP), `inf` 는 무한대 키워드라 로만체 글자로 적는다
+    sup: '{rm "sup"}', inf: '{rm "inf"}', argmax: '{rm "argmax"}', argmin: '{rm "argmin"}'
   };
+
+  // 이스케이프된 글자 — 맨몸으로 내보내면 한글이 문법 기호(묶음·줄바꿈·정렬·첨자)로 읽는다
+  var ESCAPED = { '{': 'lbrace', '}': 'rbrace', '$': '"$"', '#': '"#"', '&': '"&"', '_': '"_"', '%': '%', '|': 'VERT' };
 
   // 글자 장식 (accent) → 한글 명령
   var ACCENTS = {
@@ -89,13 +104,13 @@
 
   // 공백 명령 → 한글 빈칸 (` = 1/4칸, ~ = 정상칸)
   var SPACING = {
-    ',': '`', ':': '~', ';': '~', '!': '', ' ': '~', quad: '~', qquad: '~~'
+    ',': '`', ':': '~', ';': '~', '!': '', ' ': '~', '>': '~', quad: '~', qquad: '~~'
   };
 
   // 행렬 환경 → 한글 명령
   var MATRIX_ENV = {
     matrix: 'matrix', pmatrix: 'pmatrix', bmatrix: 'bmatrix', Bmatrix: 'matrix',
-    vmatrix: 'dmatrix', Vmatrix: 'dmatrix', smallmatrix: 'matrix'
+    vmatrix: 'dmatrix', Vmatrix: 'matrix', smallmatrix: 'matrix'
   };
 
   // 좁은 공백(`)으로 감쌀 이항 연산자
@@ -174,6 +189,8 @@
   function attachScripts(text, tokens, pos) {
     while (pos.i < tokens.length) {
       var t = tokens[pos.i];
+      // `\sum\limits_{i}` — 배치 지정을 건너뛰고 첨자를 본체에 붙인다
+      if (t.type === 'cmd' && (t.value === 'limits' || t.value === 'nolimits')) { pos.i++; continue; }
       if (t.type === 'ctrl' && (t.value === '_' || t.value === '^')) {
         pos.i++;
         var arg = readArg(tokens, pos);
@@ -207,6 +224,8 @@
       if (tok.type === 'cmd') {
         if (tok.value === ',' || tok.value === ';' || tok.value === ' ' || tok.value === '!') {
           pieces.push(' ');
+        } else if ('{}$#&_%'.indexOf(tok.value) >= 0) {
+          pieces.push(tok.value);
         } else { hasCmd = true; break; }
       } else if (tok.type === 'ctrl') {
         hasCmd = true; break;
@@ -285,9 +304,9 @@
     }
     if (t.type === 'cmd') {
       var m = {
-        '{': '{', '}': '}', lbrace: '{', rbrace: '}',
-        langle: '<', rangle: '>', lfloor: '[', rfloor: ']',
-        lceil: '[', rceil: ']', vert: '|', Vert: 'VERT',
+        '{': '{', '}': '}', lbrace: '{', rbrace: '}', '|': 'VERT',
+        langle: '<', rangle: '>', lfloor: 'LFLOOR', rfloor: 'RFLOOR',
+        lceil: 'LCEIL', rceil: 'RCEIL', lbrack: '[', rbrack: ']', vert: '|', Vert: 'VERT',
         lvert: '|', rvert: '|', lVert: 'VERT', rVert: 'VERT'
       };
       return m.hasOwnProperty(t.value) ? m[t.value] : t.value;
@@ -295,11 +314,11 @@
     return '';
   }
 
-  // left/right 뒤 구분자. vert(|·VERT)는 키워드에 붙으면 한글이 인식하지 못하므로
-  // 공백으로 분리한다. 괄호류·빈 구분자(.)는 키워드에 바로 붙인다.
+  // left/right 뒤 구분자. vert(|·VERT)나 LFLOOR 같은 낱말은 키워드에 붙으면 한글이
+  // 인식하지 못하므로 공백으로 분리한다. 괄호류·빈 구분자(.)는 키워드에 바로 붙인다.
   function leftRightDelim(tokens, pos) {
     var d = readDelim(tokens, pos);
-    if (d === '|' || d === 'VERT') return ' ' + d;
+    if (d === '|' || /^[A-Z]{4,}$/.test(d)) return ' ' + d;
     return d;
   }
 
@@ -367,6 +386,21 @@
       return { text: '#', keyword: false };
     }
 
+    if (ESCAPED.hasOwnProperty(name)) return { text: ESCAPED[name], keyword: false };
+
+    // 배치·번호·줄바꿈 힌트 — 한글 수식에 대응이 없어 버린다
+    if (name === 'limits' || name === 'nolimits' || name === 'nonumber' || name === 'notag' ||
+        name === 'mathstrut' || name === 'strut' || name === 'allowbreak' || name === 'nobreak') return null;
+    if (name === 'label' || name === 'color') { readRawName(tokens, pos); return null; }
+    if (name === 'phantom' || name === 'vphantom' || name === 'hphantom') { readArg(tokens, pos); return null; }
+    if (name === 'hspace' || name === 'vspace') { readRawName(tokens, pos); return { text: '~', keyword: false }; }
+    if (name === 'textcolor') { readRawName(tokens, pos); return { text: readArg(tokens, pos), keyword: true }; }
+    if (name === 'smash' || name === 'mathrlap' || name === 'mathop' || name === 'mathbin' || name === 'mathrel') {
+      return { text: readArg(tokens, pos), keyword: true };
+    }
+    if (name === 'pmod') return { text: '~ (mod ~ ' + readArg(tokens, pos) + ')', keyword: false };
+    if (name === 'pod') return { text: '~ (' + readArg(tokens, pos) + ')', keyword: false };
+
     // 공백 명령
     if (SPACING.hasOwnProperty(name)) return { text: SPACING[name], keyword: false };
 
@@ -410,8 +444,11 @@
       var bot = (name === 'underset') ? readArg(tokens, pos) : '';
       var base = readArg(tokens, pos);
 
+      // REL 의 화살표 자리에는 좁은 공백 없이 맨 기호를 둔다
+      base = base.replace(/`/g, '');
+
       // Specific mapping requested by user: \overset{!}{=} -> !=
-      if (name === 'overset' && top.trim() === '!' && (base.trim() === '`=`' || base.trim() === '=')) {
+      if (name === 'overset' && top.trim() === '!' && base.trim() === '=') {
         return { text: '!=', keyword: false };
       }
 
@@ -430,7 +467,7 @@
 
       if (name === 'underset') {
         // If base is a function like lim, use script notation
-        if (base.trim().match(/^(lim|Lim|sum|prod|int|max|min)$/)) {
+        if (/^((lim|Lim|sum|prod|int|max|min|arg|det|gcd|\{rm "(sup|inf|argmax|argmin)"\})( |$))+$/.test(base.trim())) {
           return { text: base + ' _{' + bot + '}', keyword: false };
         }
         return { text: 'REL ' + base + ' {} {' + bot + '}', keyword: false };
@@ -533,7 +570,7 @@
       if (rawT !== null) return { text: '"' + rawT + '"', keyword: true };
       return { text: readArg(tokens, pos), keyword: true };
     }
-    if (name === 'mathbf' || name === 'boldsymbol' || name === 'bold' || name === 'textbf') {
+    if (name === 'mathbf' || name === 'boldsymbol' || name === 'bold' || name === 'textbf' || name === 'bm') {
       return { text: 'bold ' + readArg(tokens, pos), keyword: true };
     }
     // 캘리그래픽/이중선체(blackboard)/필기체/세리프 등 — 한글 수식엔 전용 글꼴이
@@ -552,7 +589,14 @@
     // Ignore structural formatting commands in HWP
     if (name === 'hline' || name === 'vline') return null;
 
-    if (name === 'not') return { text: 'not', keyword: true };
+    if (name === 'not') {
+      skipSpaces(tokens, pos);
+      var nx = peek(tokens, pos);
+      var neg = nx && (nx.type === 'char' && nx.value === '=' ? 'neq' :
+        nx.type === 'cmd' && { 'in': 'notin', equiv: '≢', subset: '⊄', mid: '∤' }[nx.value]);
+      if (neg) { pos.i++; return { text: neg, keyword: true }; }
+      return { text: 'not', keyword: true };
+    }
     if (name === 'over') return { text: 'over', keyword: true };
     if (name === 'atop') return { text: 'atop', keyword: true };
 
@@ -571,8 +615,9 @@
   }
 
   function parseEnvironment(tokens, pos) {
-    var env = readRawName(tokens, pos); // 환경 이름
-    if (env === 'array') readArg(tokens, pos); // 열 정렬 스펙 {ccc} 소비
+    var env = readRawName(tokens, pos).replace(/\*$/, ''); // 환경 이름 (pmatrix* 등의 * 제거)
+    // 열 정렬 스펙 {ccc}·열 쌍 수 {2} 소비
+    if (env === 'array' || env === 'alignat' || env === 'alignedat') readArg(tokens, pos);
     var content = parseSeq(tokens, pos, function (t) {
       return t.type === 'cmd' && t.value === 'end';
     });
@@ -587,14 +632,18 @@
 
     if (MATRIX_ENV.hasOwnProperty(env) || env === 'array') {
       var mType = MATRIX_ENV[env] || 'matrix';
-      return { text: mType + '{ ' + content + ' }', keyword: false };
+      var mtx = mType + '{ ' + content + ' }';
+      // 한글에는 중괄호·이중 세로줄 행렬이 없어 LEFT/RIGHT 로 감싼다
+      if (env === 'Bmatrix') mtx = 'LEFT{ ' + mtx + ' RIGHT}';
+      if (env === 'Vmatrix') mtx = 'LEFT VERT ' + mtx + ' RIGHT VERT';
+      return { text: mtx, keyword: false };
     }
-    if (env === 'cases') {
+    if (env === 'cases' || env === 'dcases') {
       return { text: 'cases{ ' + content + ' }', keyword: false };
     }
     // 정렬 환경(& 정렬점·\\ 줄바꿈)은 eqalign{ } 으로 감싼다. 한글은 맨몸 `&`·`#`를
     // 특히 BOX 안에서 처리하지 못해 첫 줄 뒤를 버리고 빈 네모를 만든다 (실측 2026-11-25).
-    if (/^(align|aligned|alignat|alignedat|split|eqnarray|flalign)\*?$/.test(env) && /[&#]/.test(content)) {
+    if (/^(align|aligned|alignat|alignedat|split|eqnarray|flalign)$/.test(env) && /[&#]/.test(content)) {
       return { text: 'eqalign{ ' + content + ' }', keyword: false };
     }
     // equation / gather 등은 내용만
@@ -606,8 +655,7 @@
   function stripDelimiters(s) {
     s = s.trim();
     // 전역적으로 모든 구분자 제거 (텍스트 중간에 섞인 경우 대응)
-    s = s.replace(/\$\$/g, '');
-    s = s.replace(/\$/g, '');
+    s = s.replace(/(\\*)\$/g, function (m, bs) { return bs.length % 2 ? m : bs; });
     // \[ \] \( \) 는 앞의 백슬래시가 짝수 개일 때만 구분자다.
     // `\\[8pt]`(줄바꿈 + 행간)의 `\[` 를 구분자로 오인해 지우면 `8pt]` 가 샌다.
     s = s.replace(/(\\*)\\([\[\]()]) ?/g, function (m, bs) {
@@ -870,6 +918,21 @@
   }
 
   var api = { convert: convert, cleanOcr: cleanOcr };
+
+  // $$ 같은 구분자 없이 붙여 넣은 LaTeX에 평범한 글이 섞였는지 본다.
+  // 수식뿐이면 구분자가 없어도 그대로 변환하면 되므로 알릴 것이 없다.
+  function hasMixedProse(text) {
+    var s = String(text || '');
+    if (/\$|\\\(|\\\[/.test(s)) return false;
+    var prev;
+    do { prev = s; s = s.replace(/\{[^{}]*\}/g, ' '); } while (s !== prev); // 인자(\text{…} 등) 제외
+    s = s.replace(/\\[a-zA-Z]+/g, ' | ');                                   // 명령 이름 제외
+    s = s.replace(/[가-힣][가-힣 ]*(?==)|=[ ]*[가-힣][가-힣 ]*(?=$|\n)/g, ' '); // 속력 = …, … = 전체 넓이
+    if ((s.match(/[가-힣]{2,}/g) || []).length >= 2) return true;
+    return (s.match(/[A-Za-z]{2,}(?:[ ,]+[A-Za-z]{2,}){2,}/g) || [])
+      .some(function (run) { return /[A-Za-z]{4}/.test(run); });
+  }
+  api.hasMixedProse = hasMixedProse;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

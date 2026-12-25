@@ -202,6 +202,21 @@ LaTeX accent → 한글 명령. 모두 `명령 글자` 형태 (예: `hat A`, 여
 
 ---
 
+## 10-1. 2026-12 점검에서 추가한 규칙
+
+| LaTeX | 한글 | 비고 |
+|-------|------|------|
+| `\{ \}` (단독) | `lbrace rbrace` | 맨몸 `{ }` 는 묶음이라 화면에서 사라진다 |
+| `\$ \# \& \_` | `"$" "#" "&" "_"` | 맨몸이면 문법 기호로 읽힌다 |
+| `\lfloor \lceil` … | `LFLOOR RFLOOR LCEIL RCEIL` | `LEFT LFLOOR` 처럼 띄어 쓴다 |
+| `Bmatrix` / `Vmatrix` | `LEFT{ matrix{} RIGHT}` / `LEFT VERT matrix{} RIGHT VERT` | |
+| `\sup` / `\inf` | `{rm "sup"}` / `{rm "inf"}` | `sup`=위첨자, `inf`=무한대 키워드 |
+| `\bigoplus` … | `BIGOPLUS BIGOTIMES BIGVEE BIGWEDGE` | |
+| `\setminus \nexists \lesssim \nmid` … | 유니코드 글자 | 키워드 없음 |
+| `\limits \label \nonumber \phantom \color` | 버림 | |
+
+---
+
 ## 11. 골든 예시를 명세 규칙으로 재해석
 
 **입력:**

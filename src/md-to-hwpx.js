@@ -983,7 +983,7 @@
     // (`$5 and $10` 처럼 짝 없는 통화 표기는 body 에 문자가 끼어 여기 오지 않는다).
     if (/^-?\d[\d,]*(?:\.\d+)?$/.test(v)) return v === body;
     if (/\\[A-Za-z]+|[_^{}=<>+\-*\/|]/.test(v)) return true;
-    if (/\\[%,;:!]/.test(v)) return true;                       // `1.03\%` 처럼 이스케이프 기호가 든 수치
+    if (/\\[%$#&{},;:!]/.test(v)) return true;                       // `1.03\%` 처럼 이스케이프 기호가 든 수치
     if (/[A-Za-z]\d|\d[A-Za-z]/.test(v)) return true;
     if (/^[A-Za-z]{1,3}$/.test(v)) return true;
     if (/^[A-Za-z]{1,3}['′’]+$/.test(v)) return true;
@@ -1319,6 +1319,15 @@
       return 'MDHWPFENCE' + i + 'END';
     });
 
+    // 1.5) 표 행 안의 $$…$$ 는 인라인으로 — 아래처럼 빈 줄을 끼우면 표가 쪼개진다
+    masked = masked.replace(/^[ \t]*\|.*\$\$.*$/gm, function (row) {
+      return row.replace(/\$\$(.+?)\$\$/g, function (_m, body) {
+        var i = inlinePHs.length;
+        inlinePHs.push(convertLatex(body));
+        return ISENT + i + ISENT;
+      });
+    });
+
     // 2) 블록 수식 $$ ... $$, \[ ... \], ChatGPT [ \n ... \n? ] 포맷
     // 빈 줄은 건너뛰지 못하게 해(LaTeX display math 엔 빈 줄이 없다) 짝 없는 $$ 하나가 문서 전체를 삼키지 않게 한다
     masked = masked.replace(/\$\$((?:(?!\n[ \t]*\n)[\s\S])+?)\$\$/g, function (_m, body) {
@@ -1374,7 +1383,7 @@
       return 'MDHWPPREMONEYPLH' + i + 'END';
     });
     // $...$ — 같은 줄, 백슬래시-escape 된 $는 제외, 금액성 숫자 제외
-    masked = masked.replace(/(^|[^\\$])\$([^\$\n]+?)\$(?!\d)/g, function (m, pre, body) {
+    masked = masked.replace(/(^|[^\\$])\$((?:\\.|[^\\$\n])+?)\$(?!\d)/g, function (m, pre, body) {
       if (!shouldConvertInlineMath(body)) return m;
       var i = inlinePHs.length;
       inlinePHs.push(convertLatex(body));
@@ -1620,6 +1629,7 @@
     lexOptions: lexOptions,
     fixCjkEmphasisHtml: fixCjkEmphasisHtml,
     maskMulticolumn: maskMulticolumn,
+    preprocessMath: preprocessMath,
     MCOL_SOURCE: MCOL_RE.source
   };
 

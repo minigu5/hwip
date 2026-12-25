@@ -194,6 +194,7 @@
     if (!value) return false;
     if (/^\d[\d,]*(?:\.\d+)?$/.test(value)) return false;
     if (/\\[A-Za-z]+|[_^{}=<>]|[+\-*\/|]/.test(value)) return true;
+    if (/\\[%$#&]/.test(value)) return true; // `$50\%$` 처럼 이스케이프 기호가 든 수치
     if (/[A-Za-z]\d|\d[A-Za-z]/.test(value)) return true;
     if (/^[A-Za-z]{1,3}$/.test(value)) return true;
     // 글자+프라임 형태의 짧은 수식 (S', x', S'' 등). 상대론의 S′·x′ 관성계처럼
@@ -415,7 +416,9 @@
       var undelim = findUndelimitedLatexSpan(text);
       if (!undelim) return { newRuns: null, count: 0 };
       latexSpans = [undelim];
-      stats.forcedEquations = (stats.forcedEquations || 0) + 1;
+      // 수식뿐인 문단은 $$가 없어도 정상 변환. 글이 섞인 것만 '강제 변환'으로 센다.
+      var engine = global.LatexToHwp || require('./converter.js');
+      if (engine.hasMixedProse(text)) stats.forcedEquations = (stats.forcedEquations || 0) + 1;
     }
 
     var result = [];

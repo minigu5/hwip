@@ -27,14 +27,6 @@
   var solutionPanels = modal.querySelectorAll('.solution-panel');
   var modalDismissTimer = null;
 
-  // Modal elements — $$ 없는 LaTeX 경고
-  var noDelimModal = document.getElementById('noDelimiterModal');
-  var noDelimDismissBtn = document.getElementById('noDelimDismissBtn');
-  var noDelimPromptCopyBtn = document.getElementById('noDelimPromptCopyBtn');
-  var NO_DELIM_PROMPT = 'LaTeX 수식은 $$ 기호로 감싸서 다시 작성해줘. 예시 : $$\\nabla \\cdot \\mathbf{u} = 0$$';
-  var noDelimDismissTimer = null;
-  var noDelimCanClose = false;
-
   var DEFAULT_HINT = copyHint.textContent;
   var autoCopyTimer = null;
   var hintTimer = null;
@@ -43,13 +35,8 @@
     modal.classList.remove('show');
   }
 
-  function hideNoDelimiterModal() {
-    if (!noDelimCanClose) return;
-    noDelimModal.classList.remove('show');
-  }
-
   // 버튼을 secondsLeft초 동안 잠그고 "n초 후 닫을 수 있어요"를 보여 준 뒤 base 문구로 푼다.
-  function lockButtonFor(btn, base, secondsLeft, prevTimer, onUnlock) {
+  function lockButtonFor(btn, base, secondsLeft, prevTimer) {
     clearInterval(prevTimer);
     btn.disabled = true;
     btn.textContent = secondsLeft + '초 후 닫을 수 있어요';
@@ -61,7 +48,6 @@
         clearInterval(timer);
         btn.disabled = false;
         btn.textContent = base;
-        if (onUnlock) onUnlock();
       }
     }, 1000);
     return timer;
@@ -73,22 +59,6 @@
     btn.textContent = '복사됨';
     clearTimeout(btn._copiedTimer);
     btn._copiedTimer = setTimeout(function () { btn.textContent = btn.dataset.label; }, 1200);
-  }
-
-  function showNoDelimiterModal() {
-    noDelimCanClose = false;
-    noDelimModal.classList.add('show');
-
-    // 남은 시간을 줄어드는 막대로도 보여 준다 (클래스를 뗐다 붙여 애니메이션 재시작)
-    var drain = document.getElementById('noDelimDrain');
-    if (drain) {
-      drain.classList.remove('run');
-      void drain.offsetWidth;
-      drain.classList.add('run');
-    }
-    noDelimDismissTimer = lockButtonFor(noDelimDismissBtn, '변환 결과 그대로 쓰기', 2, noDelimDismissTimer, function () {
-      noDelimCanClose = true;
-    });
   }
 
   function showModalStep(step) {
@@ -108,14 +78,37 @@
     }
   }
 
-  function showWarningModal() {
+  // 팝업 하나를 두 경우에 쓴다. 해결 방법 3가지는 공통.
+  var WARN_KINDS = {
+    rendered: {
+      title: '화면에 보이는 수식이 붙여넣어졌어요',
+      desc: 'AI 채팅 화면의 수식을 그대로 복사하면 위·아래 첨자 정보가 사라져 제대로 변환되지 않습니다.',
+      dismiss: '그냥 닫기',
+      prompt: '답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘.\n복사 가능하도록 latex 코드 블록을 사용해 줘.'
+    },
+    prose: {
+      title: '글과 수식이 섞여 있어요',
+      desc: '수식 표시($$)가 없어 글까지 수식으로 바뀌었습니다. 띄어쓰기가 사라졌을 수 있어요.',
+      dismiss: '변환 결과 그대로 쓰기',
+      prompt: '수식은 $$ 기호로 감싼 LaTeX 코드로 다시 작성해 줘.'
+    }
+  };
+  var warnKind = 'rendered';
+
+  function showWarningModal(kind) {
+    warnKind = kind || 'rendered';
+    var info = WARN_KINDS[warnKind];
+    document.getElementById('warnTitle').textContent = info.title;
+    document.getElementById('warnDesc').textContent = info.desc;
+    document.getElementById('warnCompare').hidden = warnKind !== 'rendered';
+    document.getElementById('warnPromptText').textContent = info.prompt;
     showModalStep('warn');
     selectSolution('1');
     renderWarnExample();
     modal.classList.add('show');
 
-    // 경고를 읽도록 '그냥 닫기'만 2초간 비활성화 (해결 방안 보기는 즉시 가능)
-    modalDismissTimer = lockButtonFor(modalDismissBtn, '그냥 닫기', 2, modalDismissTimer);
+    // 경고를 읽도록 닫기만 2초간 비활성화 (해결 방법 보기는 즉시 가능)
+    modalDismissTimer = lockButtonFor(modalDismissBtn, info.dismiss, 2, modalDismissTimer);
   }
 
   // 경고 모달의 "원래 수식" 예시를 KaTeX로 그린다 (로딩 전이면 유니코드 문구 그대로 둔다)
@@ -132,17 +125,6 @@
   showSolutionsBtn.addEventListener('click', function () { showModalStep('solutions'); });
   modalDismissBtn.addEventListener('click', hideWarningModal);
   modalDoneBtn.addEventListener('click', hideWarningModal);
-
-  noDelimDismissBtn.addEventListener('click', hideNoDelimiterModal);
-  noDelimModal.addEventListener('click', function (e) {
-    if (e.target === noDelimModal) hideNoDelimiterModal();
-  });
-
-  if (noDelimPromptCopyBtn) {
-    noDelimPromptCopyBtn.addEventListener('click', function () {
-      copyText(NO_DELIM_PROMPT, function () { flashCopied(noDelimPromptCopyBtn); });
-    });
-  }
 
   for (var ti = 0; ti < solutionTabs.length; ti++) {
     (function (tab) {
@@ -163,7 +145,7 @@
 
   if (promptCopyBtn) {
     promptCopyBtn.addEventListener('click', function () {
-      copyText("답변에서 수식은 렌더링 하지 말고 순수 LaTeX 코드로 작성해 줘.\n복사 가능하도록 latex 코드 블록을 사용해 줘.", function () {
+      copyText(WARN_KINDS[warnKind].prompt, function () {
         flashCopied(promptCopyBtn);
       });
     });
@@ -180,6 +162,9 @@
   function isLikelyRenderedMath(text) {
     if (!text || text.trim().length === 0) return false;
     
+    // 백슬래시 명령(\frac, \alpha …)이 있으면 LaTeX 원문이다
+    if (/\\[a-zA-Z]{2,}/.test(text)) return false;
+
     // Count occurrences of common LaTeX indicators
     var latexMarkers = (text.match(/[\^_\\{}]/g) || []).length;
     
@@ -198,14 +183,6 @@
     }
     
     return false;
-  }
-
-  // $$ / $ / \[ / \( 구분자 없이 LaTeX 명령(\frac, \mu 등)이 있는지 감지
-  function isLikelyUndelimitedLatex(text) {
-    if (!text || text.trim().length === 0) return false;
-    var t = text.trim();
-    if (/^\$\$/.test(t) || /^\$/.test(t) || /^\\\[/.test(t) || /^\\\(/.test(t)) return false;
-    return /\\[a-zA-Z]{2,}/.test(t);
   }
 
   var isPasting = false;
@@ -405,11 +382,11 @@
   function render() {
     var val = input.value;
     var isRendered = isLikelyRenderedMath(val);
-    var isUndelimited = !isRendered && isLikelyUndelimitedLatex(val);
+    var isProse = !isRendered && /\\[a-zA-Z]{2,}/.test(val) && window.LatexToHwp.hasMixedProse(val);
 
     if (isRendered) {
       if (isPasting) {
-        showWarningModal();
+        showWarningModal('rendered');
       }
       var fallback = fallbackConvert(val);
       output.textContent = fallback.text;
@@ -424,8 +401,8 @@
       setHwpOutput(result);
       renderPreview(val);
 
-      if (isUndelimited && isPasting) {
-        showNoDelimiterModal();
+      if (isProse && isPasting) {
+        showWarningModal('prose');
       }
 
       // 변환되면 자동으로 클립보드에 복사 (입력이 멈춘 뒤)
@@ -954,7 +931,7 @@
     showFileCard(html, true);
 
     if (forcedEq > 0) {
-      showNoDelimiterModal();
+      showWarningModal('prose');
     }
   }
 
@@ -1177,26 +1154,20 @@
   var currentMdFileName = null;
 
   // 미리보기용 수식 보호 (marked가 $...$를 깨지 않도록)
+  // 수식 가려내기는 변환 엔진의 preprocessMath 를 그대로 쓴다 — 따로 구현하면
+  // 통화 `$` 처리 등이 어긋나 미리보기와 HWPX 결과가 달라진다.
   function mdProtectMath(md) {
+    var MH = window.MarkdownToHwpx;
+    var r = MH.preprocessMath(md, function (latex) { return latex; });
     var phs = [];
-    function add(latex, block) {
-      var i = phs.length;
-      phs.push({ latex: latex, block: block });
-      return 'MDPREVMATHX' + i + 'XEND';
+    function restore(text, sentinel, list, block) {
+      return text.replace(new RegExp(sentinel + '(\\d+)' + sentinel, 'g'), function (_m, i) {
+        phs.push({ latex: list[+i], block: block });
+        return 'MDPREVMATHX' + (phs.length - 1) + 'XEND';
+      });
     }
-    var fences = [];
-    var masked = md.replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, function (m) {
-      var i = fences.length;
-      fences.push(m);
-      return 'MDPREVFENCEX' + i + 'XEND';
-    });
-    masked = masked.replace(/\$\$((?:(?!\n[ \t]*\n)[\s\S])+?)\$\$/g, function (_m, body) { return add(body, true); });
-    masked = masked.replace(/\\\[([\s\S]+?)\\\]/g, function (_m, body) { return add(body, true); });
-    masked = masked.replace(/\\\(([\s\S]+?)\\\)/g, function (_m, body) { return add(body, false); });
-    masked = masked.replace(/(^|[^\\$])\$([^\$\n]+?)\$(?!\d)/g, function (m, pre, body) {
-      return pre + add(body, false);
-    });
-    masked = masked.replace(/MDPREVFENCEX(\d+)XEND/g, function (_m, i) { return fences[+i]; });
+    var masked = restore(r.md, r.sentinel, r.placeholders, true);
+    masked = restore(masked, r.inlineSentinel, r.inlinePlaceholders, false);
     return { md: masked, phs: phs };
   }
 
@@ -1204,7 +1175,9 @@
     return html.replace(/MDPREVMATHX(\d+)XEND/g, function (_m, i) {
       var ph = phs[+i];
       if (!ph) return _m;
-      return ph.block ? ('$$' + ph.latex + '$$') : ('$' + ph.latex + '$');
+      var tex = escHtml(ph.latex); // `x<y` 가 태그로 읽히지 않게
+      // 본문의 통화 `$` 가 KaTeX 에 수식으로 짝지어지지 않게 구분자는 \( \) · \[ \] 만 쓴다
+      return ph.block ? ('\\[' + tex + '\\]') : ('\\(' + tex + '\\)');
     });
   }
 
@@ -1271,8 +1244,6 @@
         try {
           window.renderMathInElement(stage, {
             delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false },
               { left: '\\(', right: '\\)', display: false },
               { left: '\\[', right: '\\]', display: true }
             ],

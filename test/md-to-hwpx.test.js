@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { fixCjkEmphasisHtml, maskMulticolumn } = require('../src/md-to-hwpx.js');
+const { fixCjkEmphasisHtml, maskMulticolumn, preprocessMath } = require('../src/md-to-hwpx.js');
 
 test('굵게: 앞 쌍의 닫는 ** 를 다음 쌍의 여는 것으로 오인하지 않는다', () => {
   assert.strictEqual(
@@ -20,4 +20,16 @@ test('\\multicolumn{n}{c|}{내용} → 표식 + 내용 (서식의 | 제거)', ()
     maskMulticolumn('| 평균 | \\multicolumn{5}{c|}{전체 {x} 평균} |'),
     '| 평균 | MDHWPMCOL5END전체 {x} 평균 |'
   );
+});
+
+test('인라인 수식 안의 \\$ 는 구분자가 아니다', () => {
+  const r = preprocessMath('값은 $\\$100$ 과 $50\\%$ 이다', (s) => s);
+  assert.deepStrictEqual(r.inlinePlaceholders, ['\\$100', '50\\%']);
+});
+
+test('표 셀 안의 $$ 수식은 인라인으로 — 블록으로 빼면 표가 쪼개진다', () => {
+  const r = preprocessMath('| 식 |\n|---|\n| $$x^2$$ |', (s) => s);
+  assert.deepStrictEqual(r.placeholders, []);
+  assert.deepStrictEqual(r.inlinePlaceholders, ['x^2']);
+  assert.match(r.md, /\| MDHWPMINLPLH0MDHWPMINLPLH \|$/);
 });
