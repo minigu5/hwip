@@ -82,30 +82,12 @@
 
     <section class="panel">
       <h2>왜 만들었나요</h2>
-      <p>요즘은 연구 보고서나 논문 초안을 쓸 때 AI의 도움을 많이 받습니다. 글은 AI가 금방 정리해 주는데, 막상 한글 문서로 옮기려고 하면 수식에서 시간이 오래 걸렸습니다. AI는 수식을 LaTeX로 쓰고, 한글 수식 편집기는 자기만의 문법을 쓰기 때문에 그대로 붙여넣으면 깨집니다. 결국 분수 하나, 첨자 하나를 수식 편집기에서 다시 입력해야 했습니다.</p>
-      <p>휩은 이 반복 작업을 없애서 보고서를 쓰는 시간을 줄이려고 만들었습니다. 수식을 붙여넣으면 한글 문법으로 바뀌어 복사되고, 답변 전체를 수식이 들어간 한글 문서로 내려받을 수도 있습니다.</p>
+      <p>AI가 쓴 글을 한글 문서로 옮길 때 수식에서 늘 시간이 걸렸습니다. AI는 LaTeX로 쓰고 한글은 다른 문법을 써서, 분수 하나까지 다시 입력해야 했습니다. 그 일을 없애려고 만들었습니다.</p>
     </section>
 
     <section class="panel">
-      <h2>할 수 있는 일</h2>
-      <ul>
-        <li><strong>수식 변환</strong>: LaTeX 수식을 한글 수식 문법으로 바꾸고 자동으로 복사합니다.</li>
-        <li><strong>이미지에서 인식</strong>: 수식 캡처 이미지를 읽어 LaTeX로 바꾼 뒤 변환합니다.</li>
-        <li><strong>HWP·HWPX 문서 변환</strong>: 문서 속 LaTeX 글자를 한글 수식 개체로 한 번에 바꿉니다.</li>
-        <li><strong>마크다운 → HWPX</strong>: AI 답변 전체를 제목·표·수식이 살아 있는 한글 문서로 만듭니다.</li>
-        <li><strong>크롬 확장</strong>: AI 사이트에서 수식에 마우스를 올려 바로 복사합니다.</li>
-      </ul>
-      <p>자세한 방법은 <a href="guide">사용법</a>에 정리되어 있습니다.</p>
-    </section>
-
-    <section class="panel">
-      <h2>이렇게 만들었습니다</h2>
-      <ul>
-        <li><strong>공식 명세 기반</strong>: 변환 규칙은 한글과컴퓨터가 공개한 ‘한글 문서 파일 형식 – 수식(revision 1.2)’ 명세를 기준으로 정리했습니다. 정리한 규칙은 <a href="syntax">한글 수식 문법</a>에서 볼 수 있습니다.</li>
-        <li><strong>브라우저 안에서 처리</strong>: 웹 버전의 수식 변환, 이미지 인식, 문서 변환은 모두 사용자의 브라우저에서 실행됩니다. 입력한 수식, 이미지, 파일이 서버로 올라가지 않습니다.</li>
-        <li><strong>회원가입 없음</strong>: 계정 없이 바로 쓸 수 있고, 한 번 접속한 뒤에는 오프라인에서도 대부분의 기능이 동작합니다.</li>
-        <li><strong>소스 공개</strong>: 소스 코드는 <a href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다. 비상업적 이용과 출처 표시 조건으로 수정·재배포할 수 있습니다.</li>
-      </ul>
+      <h2>소스 코드</h2>
+      <p><a href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다. 출처를 밝히면 비상업적으로 수정하고 재배포할 수 있습니다.</p>
     </section>
 
     <section class="panel">
@@ -121,13 +103,13 @@
 
     <section class="panel">
       <h2>만든 사람</h2>
-      <p><strong>신민규</strong> · GitHub <a href="https://github.com/minigu5" target="_blank" rel="noopener">minigu5</a></p>
+      <p><strong>신민규</strong> (<a href="https://github.com/minigu5" target="_blank" rel="noopener">minigu5</a>)</p>
     </section>
 
     <section class="panel" id="contact">
       <h2>문의</h2>
-      <p>변환이 잘못되는 수식, 필요한 기능, 그 밖의 문의는 아래로 보내 주세요. 변환 오류를 알려 주실 때는 입력한 LaTeX와 나온 결과를 함께 적어 주시면 빨리 고칠 수 있습니다.</p>
-      <p><a href="about#contact" class="btn" data-feedback>의견 보내기</a> — 사이트에서 바로 개발자에게 전달됩니다.</p>
+      <p>변환이 잘못됐다면 입력한 LaTeX와 결과를 함께 적어 주세요.</p>
+      <p><a href="about#contact" class="btn" data-feedback>의견 보내기</a></p>
       <ul>
         <li>이메일: <a href="mailto:seong381400@gmail.com">seong381400@gmail.com</a></li>
         <li>GitHub Issues: <a href="https://github.com/minigu5/hwip/issues" target="_blank" rel="noopener">github.com/minigu5/hwip/issues</a></li>
@@ -137,6 +119,7 @@
     <footer class="site-footer">
       <span class="copy">© 2026 휩</span>
       <nav class="foot-links" aria-label="하단 메뉴">
+        <a href="updates">업데이트 소식</a>
         <a href="about">소개</a>
         <a href="terms">이용약관</a>
         <a href="privacy">개인정보처리방침</a>

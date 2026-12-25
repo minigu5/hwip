@@ -70,6 +70,7 @@ guide.html              사용법 (기능별 안내 + FAQ)
 examples.html           변환 예시 — 한글 수식은 converter 출력을 정적으로 박음(test/examples-page.test.js가 동기화 검증)
 syntax.html             한글 수식 문법 정리 (CONVERSION_RULES.md 기반, 미확인 기호 제외)
 about.html              소개·만든 사람·문의(#contact)
+updates.html            업데이트 소식(웹·크롬 확장 패치 노트, 직접 작성)
 terms.html              이용약관
 robots.txt, sitemap.xml 검색엔진용 (sitemap은 cleanUrls 경로)
 app.js                  UI 이벤트, OCR 흐름, 파일 변환 흐름, 마크다운 붙여넣기 흐름
@@ -218,6 +219,7 @@ HWP/HWPX 파일을 업로드하면 브라우저 안에서 LaTeX 수식을 한컴
 
 ## 개발 방침
 
+- **웹이나 크롬 확장을 패치하면 `updates.html`에도 적는다.** 맨 위에 날짜(`.day`)와 항목(`article.rel`, `data-kind="web|ext"`)을 추가하고, 사용자가 체감하는 변화만 쉬운 말로 쓴다. 확장 항목엔 `data-ext="버전"`, 웹은 `<main data-cache>`를 `sw.js`의 `CACHE_VERSION`과 맞춘다(`test/updates.test.js`가 검사). 웹 스토어에 올라가기 전 버전은 `.pending` 표시를 달고, 반영되면 지운다.
 - **디자인은 크롬 확장 브랜드를 따른다.** 로고는 `chrome-extension/store/icon.svg`와 동일, 색 토큰(`#2F6DF6`·`#2150D8`·네이비 `#0F1B3D`·`#5B6B8C`·`#DCE6FB`)과 Pretendard 글꼴은 `chrome-extension/store/src/common.css` 기준. 크롬 확장 안내는 헤더 우측 버튼 하나만 두고 광고 톤 문구는 쓰지 않는다.
 - 변환 로직은 순수 함수로 작성하고 골든 테스트 케이스 모음을 함께 유지한다.
 - 외부 의존성은 최소로. 가능하면 추가하지 않는다.

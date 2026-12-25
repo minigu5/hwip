@@ -84,3 +84,18 @@
     });
   }
 })();
+
+/* 업데이트 소식: 웹/크롬 확장 걸러 보기 (스크립트가 없으면 버튼을 숨긴 채 전부 보여 준다) */
+(function () {
+  var bar = document.querySelector('.log .filter');
+  if (!bar) return;
+  bar.hidden = false;
+  bar.addEventListener('change', function (e) {
+    var boxes = Array.prototype.slice.call(bar.querySelectorAll('input'));
+    // 둘 다 끄면 빈 화면이 되므로, 마지막 하나를 끄면 다른 쪽을 켠다
+    if (!boxes.some(function (x) { return x.checked; })) boxes.forEach(function (x) { x.checked = x !== e.target; });
+    var on = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+    document.querySelectorAll('.rel').forEach(function (r) { r.hidden = on.indexOf(r.getAttribute('data-kind')) < 0; });
+    document.querySelectorAll('.day, .month').forEach(function (g) { g.hidden = !g.querySelector('.rel:not([hidden])'); });
+  });
+})();

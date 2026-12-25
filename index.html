@@ -165,7 +165,7 @@
       .header-actions .hide-sm { display: none; }
     }
 
-    .hero { padding: 28px 0 24px; }
+    .hero { padding: 40px 0 32px; }
     .hero[hidden] { display: none; }
     .hero h1 { margin: 0 0 10px; font-size: 36px; line-height: 1.22; font-weight: 800; letter-spacing: -0.025em; }
     .hero p { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.6; font-weight: 500; color: var(--ink-2); }
@@ -201,7 +201,6 @@
     }
     .tab-btn:hover { color: var(--ink); }
     .tab-btn.active { background: var(--seg-thumb); color: var(--accent); box-shadow: 0 1px 3px rgba(33, 80, 216, 0.14); }
-    .tab-btn .tab-sub { font-size: 13px; font-weight: 500; color: var(--ink-2); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -219,7 +218,6 @@
       gap: 8px; padding: 12px 12px 4px 20px;
     }
     .label { font-weight: 700; font-size: 14px; }
-    .panel-foot { margin: 0; padding: 0 20px 14px; font-size: 13px; color: var(--ink-2); }
     .hint { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
 
     /* ── 입력 ── */
@@ -476,7 +474,6 @@
     .site-footer a:hover { color: var(--accent); }
     .foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
     .foot-links .foot-gh { display: none; }
-    .foot-note { width: 100%; margin: 0; opacity: 0.75; }
     @media (max-width: 720px) { .foot-links .foot-gh { display: inline; } }
     .site-footer [hidden] { display: none; }
 
@@ -638,11 +635,11 @@
 
     <section class="hero" id="heroText">
       <h1>AI가 쓴 수식, 한글에 그대로</h1>
-      <p>ChatGPT·Claude가 출력한 LaTeX를 한글 수식 편집기 문법으로 바꿉니다. 변환 결과는 바로 클립보드에 복사됩니다.</p>
+      <p>LaTeX를 붙여넣으면 한글 수식으로 바꿔 바로 복사합니다.</p>
     </section>
     <section class="hero" id="heroFile" hidden>
       <h1>문서 속 수식도 한글 수식 개체로</h1>
-      <p>HWP·HWPX 파일의 텍스트 수식을 수식 개체로 교체하거나, 마크다운 문서를 HWPX로 만듭니다. 파일은 내 브라우저에서만 처리됩니다.</p>
+      <p>한글 문서나 AI 답변을 수식이 들어간 HWPX로 만듭니다.</p>
     </section>
 
     <nav class="tab-nav" role="tablist" aria-label="변환 종류">
@@ -653,7 +650,7 @@
       <button class="tab-btn" id="tabFileBtn" role="tab" aria-selected="false"
         aria-controls="tabFile" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-        문서 변환 <span class="tab-sub">HWP·MD</span></button>
+        문서 변환</button>
     </nav>
 
     <!-- ── 탭 1: 수식 변환 ── -->
@@ -663,7 +660,7 @@
         <div class="label-row">
           <label class="label" for="input">LaTeX</label>
           <div class="input-actions">
-            <button class="btn ghost" id="pickImageBtn" type="button" title="이미지에서 수식 인식 (브라우저 안에서 처리)">
+            <button class="btn ghost" id="pickImageBtn" type="button" title="이미지를 끌어다 놓거나 붙여넣어도 됩니다">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>
               이미지에서 인식</button>
             <button class="btn ghost" id="clearBtn" type="button">지우기</button>
@@ -678,7 +675,6 @@
           <img id="ocrPreviewImg" class="ocr-thumb" alt="" />
           <span class="ocr-status" id="ocrStatus" aria-live="polite"></span>
         </div>
-        <p class="panel-foot" id="inputHint">수식 이미지를 끌어다 놓거나 붙여넣어도 인식합니다. 이미지는 내 브라우저 밖으로 나가지 않습니다.</p>
       </div>
 
       <div class="panel output-panel">
@@ -691,7 +687,7 @@
         </div>
         <div class="output" id="output" aria-live="polite"></div>
         <div class="output-foot">
-          <p id="copyHint">변환되면 자동으로 클립보드에 복사됩니다.</p>
+          <p id="copyHint"></p>
           <button class="btn ghost" type="button" data-feedback="convert" title="입력과 결과를 개발자에게 보냅니다">변환이 이상해요</button>
         </div>
       </div>
@@ -716,7 +712,7 @@
               </div>
               <p class="file-drop-text">파일을 끌어다 놓거나
                 <button type="button" class="btn ghost" id="pickFileBtn">파일 선택</button></p>
-              <p class="file-drop-sub">HWP, HWPX, 마크다운(.md) 파일을 지원합니다.<br>마크다운 텍스트는 이 탭에서 붙여넣어도 됩니다(⌘/Ctrl+V).</p>
+              <p class="file-drop-sub">HWP, HWPX, MD 파일. 마크다운은 바로 붙여넣어도 됩니다.</p>
             </div>
             <div class="file-result" id="fileResult" style="display:none"></div>
             <p class="hwp-note" id="hwpConvertingNote" style="display:none">rhwp 엔진을 불러오는 중입니다…</p>
@@ -755,7 +751,7 @@
           <!-- MD 전용: 다운로드 버튼 -->
           <div class="panel download-panel md-section" id="mdDownloadPanel">
             <button class="dl-btn" id="mdDownloadBtn" type="button" disabled>파일을 먼저 선택하세요</button>
-            <p class="hint" id="mdDownloadHint">한컴오피스 한글에서 열 수 있습니다. HWP 파일이 필요하면 한글에서 다른 이름으로 저장하세요.</p>
+            <p class="hint" id="mdDownloadHint">HWP가 필요하면 한글에서 다른 이름으로 저장하세요.</p>
           </div>
 
         </div>
@@ -776,19 +772,13 @@
     <footer class="site-footer">
       <span class="copy">© 2026 휩</span>
       <nav class="foot-links" aria-label="하단 메뉴">
+        <a href="updates">업데이트 소식</a>
         <a href="about">소개</a>
         <a href="terms">이용약관</a>
         <a href="privacy">개인정보처리방침</a>
         <a href="about#contact" data-feedback>의견 보내기</a>
         <a class="foot-gh" href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>
       </nav>
-      <p class="foot-note">
-      <span id="footerText">변환 규칙은 한컴 공식 명세(수식 rev 1.2)를 따릅니다.</span>
-      <span id="footerFile" hidden>참고한 프로젝트:
-        <a href="https://github.com/fakeminjun7321/hwpx-latex-to-equation" target="_blank" rel="noopener">hwpx-latex-to-equation</a>,
-        <a href="https://github.com/edwardkim/rhwp" target="_blank" rel="noopener">rhwp</a>,
-        <a href="https://github.com/minigu5/markdown_to_hwp" target="_blank" rel="noopener">markdown_to_hwp</a></span>
-      </p>
     </footer>
   </div>
 
@@ -821,8 +811,7 @@
       <!-- 2단계: 해결 방안 -->
       <div class="modal-step" id="modalStepSolutions" hidden>
         <h2 class="modal-title no-icon">이렇게 해결할 수 있어요</h2>
-        <p class="modal-desc">편한 방법을 하나 고르세요.</p>
-
+  
         <div class="solution-tabs" role="tablist" aria-label="해결 방법">
           <button class="solution-tab active" data-sol="1" type="button" role="tab" aria-selected="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
@@ -848,7 +837,7 @@
 
         <!-- 방안 2: 이미지로 인식 -->
         <div class="solution-panel" data-sol="2" role="tabpanel" hidden>
-          <p class="solution-lead">수식 부분을 캡처해 입력창에 붙여넣으면 브라우저에서 바로 인식합니다. 이미지는 서버로 보내지 않습니다.</p>
+          <p class="solution-lead">수식을 캡처해 입력창에 붙여넣으세요.</p>
           <div class="kbd-box">
             <div class="kbd-row"><b>캡처</b><kbd>⌘ ⇧ 4</kbd><span>또는</span><kbd>Win ⇧ S</kbd></div>
             <div class="kbd-row"><b>붙여넣기</b><kbd>⌘ V</kbd><span>또는</span><kbd>Ctrl V</kbd></div>
@@ -860,7 +849,7 @@
 
         <!-- 방안 3: 크롬 확장 프로그램 -->
         <div class="solution-panel" data-sol="3" role="tabpanel" hidden>
-          <p class="solution-lead">확장을 설치하면 ChatGPT·Claude·Gemini 답변의 수식을 한 번에 한글 수식으로 복사할 수 있습니다. 이 페이지를 거치지 않아도 됩니다.</p>
+          <p class="solution-lead">AI 사이트에서 수식에 마우스를 올려 바로 복사할 수 있습니다.</p>
           <a class="ext-link" href="https://chromewebstore.google.com/detail/%ED%9C%A9-latex-%E2%86%92-%ED%95%9C%EA%B8%80hwp-%EC%88%98%EC%8B%9D-%EB%B3%B5%EC%82%AC/meahkfhlalnljlgllhmhmfdhpkknfncg"
             target="_blank" rel="noopener">
             크롬 웹스토어에서 보기

@@ -95,13 +95,13 @@
       <main class="doc-main">
         <section class="hero">
           <h1>한글 수식 문법</h1>
-          <p>한컴오피스 한글 수식 편집기의 입력 문법을 LaTeX와 나란히 정리했습니다. 한글과컴퓨터가 공개한 ‘한글 문서 파일 형식 – 수식(revision 1.2)’ 명세를 바탕으로 했습니다.</p>
+          <p>LaTeX와 나란히 정리했습니다. 한글과컴퓨터의 공식 명세(수식 rev 1.2)를 따릅니다.</p>
         </section>
 
 
         <section class="panel" id="basics">
           <h2>기본 규칙</h2>
-          <p>한글 수식은 LaTeX처럼 <code>\</code>로 명령을 시작하지 않고, <code>over</code>, <code>sqrt</code>, <code>alpha</code> 같은 영어 낱말을 그대로 씁니다. 그래서 <strong>빈칸이 낱말을 나누는 역할</strong>을 하고, 화면에는 나타나지 않습니다.</p>
+          <p><code>\</code> 없이 <code>over</code>, <code>sqrt</code> 같은 낱말을 그대로 씁니다. 낱말 앞뒤에는 빈칸을 둡니다.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>기호</th><th>뜻</th><th>설명</th></tr></thead>
@@ -116,14 +116,11 @@
               </tbody>
             </table>
           </div>
-          <div class="callout">
-            <p><strong>명령어 앞뒤에는 빈칸을 두세요.</strong> <code>1 over 2</code>, <code>sqrt 2</code>처럼 띄어야 명령어로 인식됩니다. 반대로 <code>s in</code>처럼 함수 이름 중간을 띄우면 다른 글자로 읽힙니다.</p>
-          </div>
         </section>
 
         <section class="panel" id="font">
           <h2>글꼴·함수</h2>
-          <p>영문은 기본으로 기울임꼴(이탤릭)로 그려집니다. 바꾸고 싶은 글자 앞에 글꼴 명령을 붙입니다.</p>
+          <p>영문은 기본이 기울임꼴입니다. 바꿀 글자 앞에 글꼴 명령을 붙입니다.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>한글 수식</th><th>뜻</th><th>예</th></tr></thead>
@@ -134,7 +131,7 @@
               </tbody>
             </table>
           </div>
-          <p>아래 함수 이름은 자동으로 바른꼴로 그려집니다. LaTeX에서 <code>\</code>만 빼면 됩니다. <code>lim</code>과 <code>Lim</code>처럼 대소문자를 구분합니다.</p>
+          <p>아래 함수 이름은 자동으로 바른꼴이 됩니다. 대소문자를 구분합니다.</p>
           <pre class="code"><code>sin cos tan cot sec csc cosec sinh cosh tanh coth
 ln lg log lim Lim max min exp Exp det gcd mod
 arcsin arccos arctan arcsinh</code></pre>
@@ -179,7 +176,7 @@ arcsin arccos arctan arcsinh</code></pre>
 
         <section class="panel" id="bracket">
           <h2>괄호</h2>
-          <p>일반 괄호 <code>( )</code>, <code>[ ]</code>는 그대로 씁니다. 분수처럼 키가 큰 내용을 감쌀 때 그냥 괄호를 쓰면 괄호가 작게 남으므로 <code>LEFT</code>/<code>RIGHT</code>를 붙여 내용 높이에 맞춥니다.</p>
+          <p>분수처럼 키가 큰 내용은 <code>LEFT</code>, <code>RIGHT</code>를 붙여 괄호 높이를 맞춥니다.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>LaTeX</th><th>한글 수식</th></tr></thead>
@@ -318,16 +315,13 @@ nu xi omicron pi rho sigma tau upsilon phi chi psi omega</code></pre>
           </div>
         </section>
 
-        <section class="panel">
-          <h2>직접 쓰기 어렵다면</h2>
-          <p>이 문법을 외울 필요는 없습니다. LaTeX를 <a href="./">변환기</a>에 붙여넣으면 이 규칙대로 자동으로 바꿔 줍니다. 자주 쓰는 수식은 <a href="examples">변환 예시</a>에서 바로 복사할 수 있습니다.</p>
-        </section>
       </main>
     </div>
 
     <footer class="site-footer">
       <span class="copy">© 2026 휩</span>
       <nav class="foot-links" aria-label="하단 메뉴">
+        <a href="updates">업데이트 소식</a>
         <a href="about">소개</a>
         <a href="terms">이용약관</a>
         <a href="privacy">개인정보처리방침</a>
