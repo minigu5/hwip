@@ -211,9 +211,20 @@ td code { white-space: nowrap; }
 
 /* ── 푸터 ── */
 .site-footer {
-  display: flex; flex-wrap: wrap; gap: 8px 20px;
-  margin-top: 28px; font-size: 13px; color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+  align-items: center;
+  justify-content: space-between;
 }
 .site-footer a { color: var(--ink-2); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
-.site-footer .copy { margin-left: auto; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot-links .foot-gh { display: none; }
+.foot-note { width: 100%; margin: 0; opacity: 0.75; }
+@media (max-width: 720px) { .foot-links .foot-gh { display: inline; } }

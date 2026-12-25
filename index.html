@@ -289,7 +289,9 @@
       font-size: 14px; color: var(--ink-2); cursor: pointer;
     }
     .space-check input { margin: 0; accent-color: var(--amber); }
-    #copyHint { margin: 0; padding: 0 20px 14px; font-size: 13px; color: var(--ink-2); }
+    .output-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 8px 20px; }
+    .output-foot .btn { flex: none; }
+    #copyHint { margin: 0; font-size: 13px; color: var(--ink-2); }
     #copyHint.copied { color: var(--accent); font-weight: 700; }
     #copyHint.copied::before { content: "✓ "; }
 
@@ -459,13 +461,24 @@
 
     /* ── 푸터 ── */
     .site-footer {
-      display: flex; flex-wrap: wrap; gap: 8px 20px;
-      margin-top: 28px; font-size: 13px; color: var(--ink-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-2);
+      align-items: center;
+      justify-content: space-between;
     }
     .site-footer a { color: var(--ink-2); text-decoration: none; }
     .site-footer a:hover { color: var(--accent); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .foot-links .foot-gh { display: none; }
+    .foot-note { width: 100%; margin: 0; opacity: 0.75; }
+    @media (max-width: 720px) { .foot-links .foot-gh { display: inline; } }
     .site-footer [hidden] { display: none; }
-    .site-footer .copy { margin-left: auto; }
 
     /* ── 경고·해결방안 모달 ── */
     .modal-overlay {
@@ -673,12 +686,14 @@
           <span class="label output-title">한글 수식</span>
           <div class="input-actions">
             <label class="space-check"><input type="checkbox" id="spaceToggle" /> 공백 기호 강조</label>
-            <button class="btn ghost" type="button" data-feedback="convert" title="입력과 결과를 개발자에게 보냅니다">변환이 이상해요</button>
             <button class="btn" id="copyBtn" type="button">복사</button>
           </div>
         </div>
         <div class="output" id="output" aria-live="polite"></div>
-        <p id="copyHint">변환되면 자동으로 클립보드에 복사됩니다.</p>
+        <div class="output-foot">
+          <p id="copyHint">변환되면 자동으로 클립보드에 복사됩니다.</p>
+          <button class="btn ghost" type="button" data-feedback="convert" title="입력과 결과를 개발자에게 보냅니다">변환이 이상해요</button>
+        </div>
       </div>
 
       <div class="panel preview-panel" id="previewPanel" hidden>
@@ -759,20 +774,21 @@
     </div><!-- /tabFile -->
 
     <footer class="site-footer">
+      <span class="copy">© 2026 휩</span>
+      <nav class="foot-links" aria-label="하단 메뉴">
+        <a href="about">소개</a>
+        <a href="terms">이용약관</a>
+        <a href="privacy">개인정보처리방침</a>
+        <a href="about#contact" data-feedback>의견 보내기</a>
+        <a class="foot-gh" href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="foot-note">
       <span id="footerText">변환 규칙은 한컴 공식 명세(수식 rev 1.2)를 따릅니다.</span>
       <span id="footerFile" hidden>참고한 프로젝트:
         <a href="https://github.com/fakeminjun7321/hwpx-latex-to-equation" target="_blank" rel="noopener">hwpx-latex-to-equation</a>,
         <a href="https://github.com/edwardkim/rhwp" target="_blank" rel="noopener">rhwp</a>,
         <a href="https://github.com/minigu5/markdown_to_hwp" target="_blank" rel="noopener">markdown_to_hwp</a></span>
-      <a href="guide">사용법</a>
-      <a href="examples">변환 예시</a>
-      <a href="syntax">수식 문법</a>
-      <a href="about">소개</a>
-      <a href="terms">이용약관</a>
-      <a href="privacy">개인정보처리방침</a>
-      <a href="about#contact" data-feedback>의견 보내기</a>
-      <a href="https://github.com/minigu5/hwip" target="_blank" rel="noopener">GitHub</a>
-      <span class="copy">© 2026 휩</span>
+      </p>
     </footer>
   </div>
 
